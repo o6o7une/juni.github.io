@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mail Service Reference</title><style>
+@page{size:A4;margin:15mm 14mm 16mm;@bottom-left{content:"Mail Service Reference · 22 December 2026";font:8pt Inter;color:#77808c}@bottom-right{content:counter(page) " / " counter(pages);font:8pt Inter;color:#77808c}}
+*{box-sizing:border-box}body{font:9.5pt/1.45 Inter,system-ui,sans-serif;color:#1c2430;margin:0;background:#fff}
+header{border-top:5px solid #2457d6;padding-top:12px}h1{font-size:24pt;margin:0;letter-spacing:-.02em}header p{color:#5b6573;margin:4px 0 0}
+h2{font-size:14pt;margin:20px 0 8px;border-bottom:1px solid #dde2ea;padding-bottom:4px;break-after:avoid}
+table{width:100%;border-collapse:collapse;font-size:8.8pt}th,td{text-align:left;vertical-align:top;padding:5px 7px;border-bottom:1px solid #e6e9ef}
+thead th{background:#1f2d47;color:#fff;font-weight:600}tbody tr:nth-child(even){background:#f6f8fb}tr{break-inside:avoid}
+small{display:block;color:#5b6573}code,pre{font-family:'DejaVu Sans Mono',monospace;font-size:8pt}
+.alert{background:#fff6e5;border-left:4px solid #d98a00;padding:8px 14px;margin:14px 0;break-inside:avoid}.alert ul{margin:4px 0;padding-left:16px}
+.card{border:1px solid #dde2ea;border-radius:8px;padding:9px 12px;margin:0 0 9px;break-inside:avoid}
+h3{margin:0 0 5px;font-size:11.5pt;color:#2457d6}h3 span{font-size:8.5pt;color:#5b6573;font-weight:400}
+dl{display:grid;grid-template-columns:36mm 1fr;gap:1px 8px;margin:0}dt{color:#5b6573}dd{margin:0}
+.card ul{margin:6px 0 0;padding-left:15px}.basis{font-size:7.8pt;color:#77808c;margin:5px 0 0}
+pre{margin:4px 0;line-height:1.3;background:#f3f5f9;border:1px solid #dde2ea;border-radius:6px;padding:8px 10px;white-space:pre-wrap;break-inside:avoid}
+h4{margin:10px 0 4px;break-after:avoid}.src{font-size:7.5pt;line-height:1.3;columns:3;padding-left:16px}a{color:#2457d6;text-decoration:none}.br{break-before:page}
+@media screen{body{max-width:900px;margin:0 auto;padding:20px 16px;font-size:14px}table{font-size:13px}code,pre{font-size:12px;overflow-wrap:anywhere}.scroll{overflow-x:auto}.src{columns:1}}
+@media screen and (max-width:600px){dl{grid-template-columns:1fr}dd{margin-bottom:5px}}
+</style></head><body>
+<header><h1>Mail Service Reference</h1><p>SMTP, IMAP, sign-in and sending limits for 12 services · checked 22 December 2026</p></header>
+<div class="alert"><b>Changes and catches to act on</b><ul>
+<li><b>Gmail, January 2027:</b> “Send mail as” (third-party addresses) and POP fetching from other accounts are removed.</li>
+<li><b>Microsoft 365 work/school accounts:</b> password (Basic) SMTP sign-in starts being disabled toward the end of January 2027. Admins can exempt up to 50 mailboxes until 31 March 2027. Move to OAuth2.</li>
+<li><b>mail.com free</b> and <b>Proton free</b> offer no SMTP or IMAP. New <b>Zoho free</b> accounts have no IMAP.</li></ul></div>
+<h2>Servers and ports</h2><div class="scroll"><table><thead><tr><th>Service</th><th>SMTP (outgoing)</th><th>IMAP (incoming)</th></tr></thead><tbody><tr><th>Gmail</th><td><code>smtp.gmail.com</code><small>465 SSL · 587 STARTTLS</small></td><td><code>imap.gmail.com</code><small>993 SSL</small></td></tr><tr><th>Outlook.com</th><td><code>smtp-mail.outlook.com</code><small>587 STARTTLS</small></td><td><code>outlook.office365.com</code><small>993 SSL</small></td></tr><tr><th>iCloud Mail</th><td><code>smtp.mail.me.com</code><small>587 STARTTLS</small></td><td><code>imap.mail.me.com</code><small>993 SSL</small></td></tr><tr><th>mail.com</th><td><code>smtp.mail.com</code><small>587 STARTTLS · 465 SSL</small></td><td><code>imap.mail.com</code><small>993 SSL</small></td></tr><tr><th>Zoho Mail</th><td><code>smtppro.zoho.com</code><small>465 SSL · 587 STARTTLS</small></td><td><code>imappro.zoho.com</code><small>993 SSL</small></td></tr><tr><th>Yandex Mail</th><td><code>smtp.yandex.com</code><small>465 SSL · 587 STARTTLS</small></td><td><code>imap.yandex.com</code><small>993 SSL</small></td></tr><tr><th>AOL Mail</th><td><code>smtp.aol.com</code><small>465 SSL · 587 STARTTLS</small></td><td><code>imap.aol.com</code><small>993 SSL</small></td></tr><tr><th>Proton Mail</th><td><code>smtp.protonmail.ch</code><small>587 STARTTLS</small></td><td><code>Bridge only: 127.0.0.1</code><small>1143</small></td></tr><tr><th>Inbox.lt</th><td><code>mail.inbox.lt</code><small>587 STARTTLS · 465 SSL</small></td><td><code>mail.inbox.lt</code><small>993 SSL</small></td></tr><tr><th>e.email (Murena)</th><td><code>mail.ecloud.global</code><small>587 STARTTLS</small></td><td><code>mail.ecloud.global</code><small>993 SSL</small></td></tr><tr><th>Brevo</th><td><code>smtp-relay.brevo.com</code><small>587 · 2525 STARTTLS · 465 SSL</small></td><td><code>—</code><small></small></td></tr><tr><th>Mailgun</th><td><code>smtp.mailgun.org</code><small>587 · 2525 STARTTLS · 465 SSL</small></td><td><code>—</code><small></small></td></tr></tbody></table></div>
+<p><small>Use the full email address as username unless the provider shows a separate SMTP login. SSL on 465 and STARTTLS on 587 both encrypt the session.</small></p>
+<h2 class="br">Sending limits at a glance</h2><div class="scroll"><table><thead><tr><th>Service</th><th>Daily / rate limit</th><th>Recipients per message</th><th>Sign-in</th></tr></thead><tbody><tr><th>Gmail</th><td>500 recipients</td><td>100 over SMTP</td><td>App password (needs 2-Step Verification) or OAuth2</td></tr><tr><th>Outlook.com</th><td>Subscribers: 5,000 recipients. Free: lower, not published</td><td>500 (subscribers)</td><td>OAuth2 only (no plain password)</td></tr><tr><th>iCloud Mail</th><td>1,000 messages and 1,000 recipients</td><td>500</td><td>App-specific password</td></tr><tr><th>mail.com</th><td>Not published</td><td>Not published</td><td>Premium only; account password</td></tr><tr><th>Zoho Mail</th><td>External: 50–500 per <b>hour</b> (reputation-based)</td><td>150 external (paid), 100 (free)</td><td>Password or app password</td></tr><tr><th>Yandex Mail</th><td>500 recipients / 24 h</td><td>35 (plan for this)</td><td>App password</td></tr><tr><th>AOL Mail</th><td>Not published</td><td>Not published</td><td>App password</td></tr><tr><th>Proton Mail</th><td>Not published (reputation-based)</td><td>Not published</td><td>SMTP token (direct) or Bridge password</td></tr><tr><th>Inbox.lt</th><td>Free: 15 per <b>hour</b>, 5 per minute</td><td>Not published</td><td>Separate mail-program password</td></tr><tr><th>e.email (Murena)</th><td>Free: 100 per day, 20 per <b>hour</b> (2024 figure)</td><td>Not published</td><td>Full address + Murena password</td></tr><tr><th>Brevo</th><td>Free: 300 emails</td><td>Not published</td><td>SMTP login + SMTP key (not API key)</td></tr><tr><th>Mailgun</th><td>Free: 100 emails</td><td>1,000 per batch</td><td>Per-domain SMTP credentials</td></tr></tbody></table></div>
+<p><small>Messages and recipients are counted differently: one message to 20 people can use 20 units. “Not published” means no official figure was found. Limits change and may be lower for new accounts.</small></p>
+<div class="alert"><b>Choosing a sender for servers</b><ul><li>For cron reports and alerts, use a relay (Brevo, then Mailgun) rather than a personal mailbox.</li><li>For a custom domain, publish SPF, DKIM and DMARC for every service that sends as that domain.</li><li>Do not send patient-identifiable data through these services without checking your legal and institutional requirements.</li></ul></div>
+<p><small>Microsoft 365 business (for comparison): <code>smtp.office365.com</code>, 587 STARTTLS; 10,000 recipients per day, 30 messages per minute.</small></p>
+<h2 class="br">Service details</h2><section class="card"><h3>Gmail <span>Free @gmail.com</span></h3><dl>
+<dt>SMTP</dt><dd><code>smtp.gmail.com</code> · 465 SSL · 587 STARTTLS</dd><dt>IMAP</dt><dd><code>imap.gmail.com</code> · 993 SSL</dd>
+<dt>Sign-in</dt><dd>App password (needs 2-Step Verification) or OAuth2</dd><dt>Sending</dt><dd>500 recipients</dd><dt>Recipients / message</dt><dd>100 over SMTP</dd></dl>
+<ul><li><b>January 2027:</b> Gmail removes “Send mail as” for non-Gmail addresses and POP fetching from other accounts. Reaching Gmail from other apps by IMAP or SMTP is not affected.</li><li>Google Workspace (paid): 2,000 messages and 10,000 total recipients per rolling 24 h; 3,000 unique, of which 2,000 external.</li></ul><p class="basis">Source: Workspace and 100-per-message figures: Google. Free 500/day and server settings: third-party guides.</p></section><section class="card"><h3>Outlook.com <span>Microsoft personal</span></h3><dl>
+<dt>SMTP</dt><dd><code>smtp-mail.outlook.com</code> · 587 STARTTLS</dd><dt>IMAP</dt><dd><code>outlook.office365.com</code> · 993 SSL</dd>
+<dt>Sign-in</dt><dd>OAuth2 only (no plain password)</dd><dt>Sending</dt><dd>Subscribers: 5,000 recipients. Free: lower, not published</dd><dt>Recipients / message</dt><dd>500 (subscribers)</dd></dl>
+<ul><li>IMAP is off by default: Settings → Mail → Forwarding and IMAP.</li><li>Subscribers: at most 1,000 new (never-emailed) recipients per day. New accounts get temporarily lower quotas.</li></ul><p class="basis">Source: Microsoft support.</p></section><section class="card"><h3>iCloud Mail <span>@me.com · @icloud.com</span></h3><dl>
+<dt>SMTP</dt><dd><code>smtp.mail.me.com</code> · 587 STARTTLS</dd><dt>IMAP</dt><dd><code>imap.mail.me.com</code> · 993 SSL</dd>
+<dt>Sign-in</dt><dd>App-specific password</dd><dt>Sending</dt><dd>1,000 messages and 1,000 recipients</dd><dt>Recipients / message</dt><dd>500</dd></dl>
+<ul><li>Message size 20 MB (up to 5 GB with Mail Drop). No POP. Personal use; bulk mail prohibited.</li></ul><p class="basis">Source: Apple support.</p></section><section class="card"><h3>mail.com <span>Free edition</span></h3><dl>
+<dt>SMTP</dt><dd><code>smtp.mail.com</code> · 587 STARTTLS · 465 SSL</dd><dt>IMAP</dt><dd><code>imap.mail.com</code> · 993 SSL</dd>
+<dt>Sign-in</dt><dd>Premium only; account password</dd><dt>Sending</dt><dd>Not published</dd><dt>Recipients / message</dt><dd>Not published</dd></dl>
+<ul><li><b>A free account cannot use SMTP, IMAP or POP.</b> Use webmail or the mail.com apps. The servers listed apply to Premium, after enabling POP3/IMAP access in settings.</li></ul><p class="basis">Source: Third-party guides citing mail.com help.</p></section><section class="card"><h3>Zoho Mail <span>Custom domain (paid)</span></h3><dl>
+<dt>SMTP</dt><dd><code>smtppro.zoho.com</code> · 465 SSL · 587 STARTTLS</dd><dt>IMAP</dt><dd><code>imappro.zoho.com</code> · 993 SSL</dd>
+<dt>Sign-in</dt><dd>Password or app password</dd><dt>Sending</dt><dd>External: 50–500 per <b>hour</b> (reputation-based)</dd><dt>Recipients / message</dt><dd>150 external (paid), 100 (free)</dd></dl>
+<ul><li>New free-plan accounts have no IMAP/POP. Older free accounts use smtp.zoho.com and imap.zoho.com.</li><li>Data-centre suffix may differ (.eu, .in …). Copy the exact hosts from Settings → Mail Accounts.</li><li>Internal mail: 1,000 per hour. A blocked sender is released after up to 1 hour. No bulk sending.</li></ul><p class="basis">Source: Zoho limits page (updated 2 Nov 2026) and server notice; ports from third-party guides.</p></section><section class="card"><h3>Yandex Mail <span></span></h3><dl>
+<dt>SMTP</dt><dd><code>smtp.yandex.com</code> · 465 SSL · 587 STARTTLS</dd><dt>IMAP</dt><dd><code>imap.yandex.com</code> · 993 SSL</dd>
+<dt>Sign-in</dt><dd>App password</dd><dt>Sending</dt><dd>500 recipients / 24 h</dd><dt>Recipients / message</dt><dd>35 (plan for this)</dd></dl>
+<ul><li>Enable mail-client access and app passwords in settings first.</li><li>Yandex’s own pages disagree on recipients per SMTP message (35 and 300). Anti-spam can lower limits.</li></ul><p class="basis">Source: Yandex support. Server settings: third-party guides.</p></section><section class="card"><h3>AOL Mail <span></span></h3><dl>
+<dt>SMTP</dt><dd><code>smtp.aol.com</code> · 465 SSL · 587 STARTTLS</dd><dt>IMAP</dt><dd><code>imap.aol.com</code> · 993 SSL</dd>
+<dt>Sign-in</dt><dd>App password</dd><dt>Sending</dt><dd>Not published</dd><dt>Recipients / message</dt><dd>Not published</dd></dl>
+<ul><li>AOL keeps its limits undisclosed. Send slowly and do not rely on figures quoted elsewhere.</li></ul><p class="basis">Source: AOL help and third-party guides.</p></section><section class="card"><h3>Proton Mail <span>Paid plan for any SMTP/IMAP</span></h3><dl>
+<dt>SMTP</dt><dd><code>smtp.protonmail.ch</code> · 587 STARTTLS</dd><dt>IMAP</dt><dd><code>Bridge only: 127.0.0.1</code> · 1143</dd>
+<dt>Sign-in</dt><dd>SMTP token (direct) or Bridge password</dd><dt>Sending</dt><dd>Not published (reputation-based)</dd><dt>Recipients / message</dt><dd>Not published</dd></dl>
+<ul><li>Direct SMTP needs a paid plan <b>and a custom-domain address</b>; @proton.me addresses cannot use it. Send only.</li><li>IMAP, or SMTP for @proton.me, needs Proton Mail Bridge running locally (IMAP 1143, SMTP 1025). Free accounts have neither.</li></ul><p class="basis">Source: Proton support (direct SMTP). Bridge ports: third-party guides.</p></section><section class="card"><h3>Inbox.lt <span>Free</span></h3><dl>
+<dt>SMTP</dt><dd><code>mail.inbox.lt</code> · 587 STARTTLS · 465 SSL</dd><dt>IMAP</dt><dd><code>mail.inbox.lt</code> · 993 SSL</dd>
+<dt>Sign-in</dt><dd>Separate mail-program password</dd><dt>Sending</dt><dd>Free: 15 per <b>hour</b>, 5 per minute</dd><dt>Recipients / message</dt><dd>Not published</dd></dl>
+<ul><li>Enable “external POP3/IMAP and SMTP access” (takes about 15 min). Check mail no more than every 5 min.</li><li>Access can switch off after 2 months unused or if limits are broken. Premium removes the hourly cap.</li></ul><p class="basis">Source: Inbox help (the sister inbox.eu/.lv pages) and a third-party Inbox.lt guide.</p></section><section class="card"><h3>e.email (Murena) <span>@e.email · @murena.io</span></h3><dl>
+<dt>SMTP</dt><dd><code>mail.ecloud.global</code> · 587 STARTTLS</dd><dt>IMAP</dt><dd><code>mail.ecloud.global</code> · 993 SSL</dd>
+<dt>Sign-in</dt><dd>Full address + Murena password</dd><dt>Sending</dt><dd>Free: 100 per day, 20 per <b>hour</b> (2024 figure)</dd><dt>Recipients / message</dt><dd>Not published</dd></dl>
+<ul><li>Each recipient appears to count towards the rate limit.</li><li>The limit comes from an e Foundation reply quoted on its forum in February 2024; a forum responder that month reported only 4–5 per hour. Ask helpdesk@e.email before relying on it.</li></ul><p class="basis">Source: Murena documentation (servers). Limits: e Foundation community forum, not an official limits page.</p></section><section class="card"><h3>Brevo <span>SMTP relay</span></h3><dl>
+<dt>SMTP</dt><dd><code>smtp-relay.brevo.com</code> · 587 · 2525 STARTTLS · 465 SSL</dd><dt>IMAP</dt><dd>None (sending only)</dd>
+<dt>Sign-in</dt><dd>SMTP login + SMTP key (not API key)</dd><dt>Sending</dt><dd>Free: 300 emails</dd><dt>Recipients / message</dt><dd>Not published</dd></dl>
+<ul><li>Free-plan mail carries Brevo branding. Unused quota does not roll over. Verify your sender domain.</li></ul><p class="basis">Source: Third-party guides.</p></section><section class="card"><h3>Mailgun <span>SMTP relay</span></h3><dl>
+<dt>SMTP</dt><dd><code>smtp.mailgun.org</code> · 587 · 2525 STARTTLS · 465 SSL</dd><dt>IMAP</dt><dd>None (sending only)</dd>
+<dt>Sign-in</dt><dd>Per-domain SMTP credentials</dd><dt>Sending</dt><dd>Free: 100 emails</dd><dt>Recipients / message</dt><dd>1,000 per batch</dd></dl>
+<ul><li>EU-region domains use smtp.eu.mailgun.org. Without a card on file, only 5 authorised recipients.</li></ul><p class="basis">Source: Third-party guides.</p></section>
+<h2 class="br">Ubuntu server snippets</h2>
+<h4>Postfix relay through Brevo</h4><pre>sudo apt install postfix libsasl2-modules
+
+# /etc/postfix/main.cf
+relayhost = [smtp-relay.brevo.com]:587
+smtp_sasl_auth_enable = yes
+smtp_sasl_password_maps = hash:/etc/postfix/sasl_passwd
+smtp_sasl_security_options = noanonymous
+smtp_tls_security_level = encrypt
+
+# /etc/postfix/sasl_passwd
+[smtp-relay.brevo.com]:587 SMTP_LOGIN:SMTP_KEY
+
+sudo postmap /etc/postfix/sasl_passwd
+sudo chmod 600 /etc/postfix/sasl_passwd*
+sudo systemctl restart postfix</pre>
+<h4>msmtp for shell scripts (~/.msmtprc, chmod 600)</h4><pre>defaults
+auth on
+tls on
+tls_trust_file /etc/ssl/certs/ca-certificates.crt
+
+account mailgun
+host smtp.mailgun.org
+port 587
+from alerts@mg.example.com
+user postmaster@mg.example.com
+passwordeval &quot;cat ~/.secrets/mailgun&quot;
+
+account default : mailgun
+
+# usage:  printf &#x27;Subject: test\n\nhello\n&#x27; | msmtp you@example.com</pre>
+<h4>Python (credentials from environment variables)</h4><pre>import os, smtplib, ssl
+from email.message import EmailMessage
+
+msg = EmailMessage()
+msg[&quot;From&quot;], msg[&quot;To&quot;] = os.environ[&quot;MAIL_FROM&quot;], os.environ[&quot;MAIL_TO&quot;]
+msg[&quot;Subject&quot;] = &quot;Server report&quot;
+msg.set_content(&quot;All services OK&quot;)
+
+with smtplib.SMTP(os.environ[&quot;SMTP_HOST&quot;], 587, timeout=30) as s:
+    s.starttls(context=ssl.create_default_context())
+    s.login(os.environ[&quot;SMTP_USER&quot;], os.environ[&quot;SMTP_PASS&quot;])
+    s.send_message(msg)</pre>
+<h2>Sources</h2><ul class="src"><li><a href="https://knowledge.workspace.google.com/admin/gmail/gmail-sending-limits-in-google-workspace">Google: Workspace sending limits</a></li><li><a href="https://support.google.com/mail/answer/17101213?hl=en">Google: third-party account changes, January 2027</a></li><li><a href="https://sendbridge.com/tutorials/gmail-smtp-settings">Gmail SMTP guide (third party)</a></li><li><a href="https://support.microsoft.com/en-us/office/pop-and-imap-settings-for-outlook-com-8361e398-8af4-4e97-b147-6c6c4ac95353">Microsoft: Outlook.com server settings</a></li><li><a href="https://support.microsoft.com/en-us/outlook/sending-limits-in-outlook-com">Microsoft: Outlook.com sending limits</a></li><li><a href="https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078">Exchange Team: SMTP AUTH reminder, 16 Dec 2026</a></li><li><a href="https://smtpedia.com/microsoft-turns-off-smtp-auth-basic-authentication-january-2027/">Summary of that reminder (third party)</a></li><li><a href="https://sendbridge.com/tutorials/office-365-smtp-settings">Microsoft 365 submission limits (third party)</a></li><li><a href="https://support.apple.com/en-us/102198">Apple: iCloud Mail limits</a></li><li><a href="https://support.apple.com/en-me/102525">Apple: iCloud Mail server settings</a></li><li><a href="https://nitrosend.com/transactional-email/smtp-ports/mail-com-smtp-settings">mail.com settings (third party)</a></li><li><a href="https://www.zoho.com/mail/help/adminconsole/rates-and-limits.html">Zoho: limits and policies</a></li><li><a href="https://help.zoho.com/portal/en/community/topic/zoho-mail-server-details">Zoho: server details</a></li><li><a href="https://www.yandex.com/support/mail/web/letter/create/send-many-letters.html">Yandex: sending many emails</a></li><li><a href="https://www.yandex.com/support/yandex-360/customers/mail/en/web/letter/create/send-many-letters">Yandex: Yandex 360 variant of the same page</a></li><li><a href="https://www.emailchaser.com/smtp-settings/yandex">Yandex server settings (third party)</a></li><li><a href="https://help.aol.com/articles/configure-third-party-email-applications-to-send-and-receive-your-netscape-mail">AOL help: server settings</a></li><li><a href="https://smartreach.io/blog/masterclass/smtp/aol-mail-settings/">AOL limits (third party)</a></li><li><a href="https://proton.me/support/smtp-submission">Proton: SMTP submission</a></li><li><a href="https://emailvalidation.io/email-providers/proton-mail/">Proton Bridge ports (third party)</a></li><li><a href="https://help.inbox.eu/category/10200?language=en">Inbox: mail program settings</a></li><li><a href="https://mailmigrata.com/helpdesk/provider-settings/set-up-your-inbox-lt-email">Inbox.lt setup (third party)</a></li><li><a href="https://doc.e.foundation/workspace/email/">Murena: e-mail client settings</a></li><li><a href="https://community.e.foundation/t/ratelimit-to-exceeded/55499">e Foundation forum: rate limit (community)</a></li><li><a href="https://trovarci.sh/guides/brevo-smtp-settings">Brevo SMTP settings (third party)</a></li><li><a href="https://www.emailchaser.com/smtp-settings/mailgun">Mailgun SMTP settings (third party)</a></li><li><a href="https://startupperks.co/programs/mailgun-free-plan">Mailgun free plan (third party)</a></li></ul>
+</body></html>
